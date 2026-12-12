@@ -1,7 +1,9 @@
 const page = document.getElementById('sticker-page');
-const source = document.getElementById('sticker-source');
+const sources = [...document.querySelectorAll('[data-sticker]')];
 const remove = document.getElementById('sticker-remove');
-const imagePath = './chiikawa-sticker.png';
+const variants = new Map(sources.map(button => [
+  button.dataset.sticker, { image: button.querySelector('img').getAttribute('src'), label: button.dataset.label }
+]));
 const stickerLimit = 24;
 
 let stickers = [];
@@ -27,9 +29,10 @@ function render() {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'placed-sticker';
-    button.setAttribute('aria-label', '치이카와 스티커 ' + (index + 1));
+    const variant = variants.get(point.kind);
+    button.setAttribute('aria-label', variant.label + ' 스티커 ' + (index + 1));
     const image = new Image();
-    image.src = imagePath;
+    image.src = variant.image;
     image.alt = '';
     image.draggable = false;
     button.append(image);
@@ -37,70 +40,75 @@ function render() {
     button.onclick = () => {
       if (!suppressClick) select(index);
     };
-    button.onpointerdown = event => startDrag(event, button, index);
+    button.onpointerdown = event => startDrag(event, button, point.kind, index);
     return button;
   }));
   select(selected);
 }
 
-function add(point) {
+function add(kind, point) {
   if (stickers.length >= stickerLimit) return;
-  stickers.push(point);
+  stickers.push({ ...point, kind });
   selected = stickers.length - 1;
   render();
 }
 
-function startDrag(event, handle, index = null) {
-  if (drag || event.button !== 0 || source.disabled) return;
+function startDrag(event, handle, kind, index = null) {
+  if (drag || event.button !== 0 || sources[0].disabled) return;
   suppressClick = false;
-  drag = { handle, index, id: event.pointerId, x: event.clientX, y: event.clientY };
+  drag = { kind, index, id: event.pointerId, x: event.clientX, y: event.clientY };
   handle.setPointerCapture(event.pointerId);
 }
 
 function endDrag(event, commit) {
   if (drag?.id !== event.pointerId) return;
-  const { ghost, index } = drag;
+  const { ghost, index, kind } = drag;
   drag = null;
   if (!ghost) return;
   ghost.remove();
   suppressClick = true;
   setTimeout(() => { suppressClick = false; }, 0);
-  if (!commit || source.disabled) return;
+  if (!commit || sources[0].disabled) return;
   const rect = page.getBoundingClientRect();
   const x = (event.clientX - rect.left) / rect.width;
   const y = (event.clientY - rect.top) / rect.height;
   if (x < 0 || x > 1 || y < 0 || y > 1) return;
+  const marginX = Math.min(50, 28 / rect.width * 100);
+  const marginY = Math.min(50, 28 / rect.height * 100);
   const point = {
-    x: Math.max(10, Math.min(90, x * 100)),
-    y: Math.max(18, Math.min(82, y * 100))
+    x: Math.max(marginX, Math.min(100 - marginX, x * 100)),
+    y: Math.max(marginY, Math.min(100 - marginY, y * 100))
   };
-  if (index === null) add(point);
+  if (index === null) add(kind, point);
   else {
-    stickers[index] = point;
+    stickers[index] = { ...point, kind };
     place(page.children[index], point);
     select(index);
   }
 }
 
-source.onpointerdown = event => startDrag(event, source);
-source.onclick = () => {
-  if (suppressClick) return;
-  const offset = stickers.length % 5;
-  add({ x: 42 + offset * 5, y: 48 + offset * 3 });
-};
+for (const source of sources) {
+  const kind = source.dataset.sticker;
+  source.onpointerdown = event => startDrag(event, source, kind);
+  source.onclick = () => {
+    if (suppressClick) return;
+    const offset = stickers.length % 4;
+    add(kind, { x: 83 - offset * 11, y: 7 });
+  };
+}
 remove.onclick = () => {
   if (selected === null) return;
   stickers.splice(selected, 1);
   selected = null;
   render();
-  source.focus();
+  sources[0].focus();
 };
 document.addEventListener('pointermove', event => {
   if (drag?.id !== event.pointerId) return;
   if (!drag.ghost) {
     if (Math.hypot(event.clientX - drag.x, event.clientY - drag.y) < 5) return;
     drag.ghost = new Image();
-    drag.ghost.src = imagePath;
+    drag.ghost.src = variants.get(drag.kind).image;
     drag.ghost.alt = '';
     drag.ghost.className = 'sticker-drag-preview';
     document.body.append(drag.ghost);
@@ -115,8 +123,10 @@ export const stickerEditor = {
   load(saved) {
     stickers = Array.isArray(saved) ? saved.filter(point =>
       point && Number.isFinite(point.x) && Number.isFinite(point.y) &&
-      point.x >= 10 && point.x <= 90 && point.y >= 18 && point.y <= 82
-    ).slice(0, stickerLimit) : [];
+      point.x >= 0 && point.x <= 100 && point.y >= 0 && point.y <= 100
+    ).slice(0, stickerLimit).map(point => ({
+      x: point.x, y: point.y, kind: variants.has(point.kind) ? point.kind : 'chiikawa'
+    })) : [];
     selected = null;
     render();
   },
@@ -124,4 +134,3 @@ export const stickerEditor = {
     return stickers.map(point => ({ ...point }));
   }
 };
-

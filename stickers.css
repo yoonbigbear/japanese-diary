@@ -1,24 +1,24 @@
 .stickers { margin-block: .65rem; }
 .stickers h3 { margin: 0; font-size: 1rem; }
 .stickers p { margin: .3rem 0 .6rem; font-size: .84rem; color: #665846; }
-.sticker-tools { display: flex; align-items: center; gap: .6rem; margin-bottom: .5rem; }
-#sticker-source, .placed-sticker { touch-action: none; cursor: grab; }
-#sticker-source { display: grid; place-items: center; padding: .2rem; }
-#sticker-source img { width: 3rem; height: 3rem; object-fit: contain; }
+.sticker-tools { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; margin-bottom: .5rem; }
+.sticker-source, .placed-sticker { touch-action: none; cursor: grab; }
+.sticker-source { display: grid; place-items: center; padding: .2rem; }
+.sticker-source img { width: 3rem; height: 3rem; object-fit: contain; }
 #sticker-page {
-  position: relative;
-  height: 10.5rem;
-  overflow: hidden;
-  border: 1px dashed #bfa98b;
-  border-radius: .55rem;
-  background: radial-gradient(#d7c9ae 1px, transparent 1px) 0 0 / .85rem .85rem, #fff9ec;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
 }
+#workspace { position: relative; }
 .placed-sticker, .placed-sticker:hover {
   position: absolute;
+  pointer-events: auto;
   display: grid;
   place-items: center;
   transform: translate(-50%, -50%);
-  width: clamp(2.8rem, 16%, 4.2rem);
+  width: clamp(2.6rem, 9%, 3.5rem);
   padding: 0;
   border: 0;
   background: transparent;
@@ -35,4 +35,3 @@
   pointer-events: none;
   filter: drop-shadow(0 4px 4px #44332255);
 }
-
