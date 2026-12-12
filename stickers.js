@@ -1,9 +1,61 @@
 const page = document.getElementById('sticker-page');
-const sources = [...document.querySelectorAll('[data-sticker]')];
+const picker = document.getElementById('sticker-character');
+const palette = document.getElementById('sticker-palette');
 const remove = document.getElementById('sticker-remove');
-const variants = new Map(sources.map(button => [
-  button.dataset.sticker, { image: button.querySelector('img').getAttribute('src'), label: button.dataset.label }
-]));
+const characters = [
+  ['chiikawa', '치이카와'],
+  ['hachiware', '하치와레'],
+  ['usagi', '우사기'],
+  ['momonga', '모몽가'],
+  ['kurimanju', '쿠리만쥬']
+];
+const moods = [
+  ['happy', '기쁨'], ['sad', '슬픔'], ['angry', '화남'],
+  ['surprised', '놀람'], ['sleepy', '졸림']
+];
+const variants = new Map();
+for (const [character, name] of characters) {
+  picker.add(new Option(name, character));
+  for (const [index, [mood, label]] of moods.entries()) {
+    variants.set(character + '-' + mood, {
+      image: './' + character + '-moods.png', label: name + ' · ' + label, index
+    });
+  }
+}
+for (const [id, label] of characters.slice(0, 3)) {
+  variants.set(id, { image: './' + id + '-sticker.png', label });
+}
+
+function artwork(kind) {
+  const { image, index } = variants.get(kind);
+  const art = document.createElement('span');
+  art.className = 'sticker-art';
+  art.setAttribute('aria-hidden', 'true');
+  art.style.backgroundImage = 'url("' + image + '")';
+  if (index !== undefined) {
+    art.style.backgroundSize = '300% 200%';
+    art.style.backgroundPosition = (index % 3 * 50) + '% ' + (Math.floor(index / 3) * 100) + '%';
+  }
+  return art;
+}
+
+function renderPalette() {
+  palette.replaceChildren(...moods.map(([mood, label]) => {
+    const kind = picker.value + '-' + mood;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'sticker-source';
+    button.setAttribute('aria-label', variants.get(kind).label + ' 스티커 추가');
+    button.append(artwork(kind), label);
+    button.onpointerdown = event => startDrag(event, button, kind);
+    button.onclick = () => {
+      if (suppressClick || picker.disabled) return;
+      const offset = stickers.length % 4;
+      add(kind, { x: 83 - offset * 11, y: 7 });
+    };
+    return button;
+  }));
+}
 const stickerLimit = 24;
 
 let stickers = [];
@@ -31,11 +83,7 @@ function render() {
     button.className = 'placed-sticker';
     const variant = variants.get(point.kind);
     button.setAttribute('aria-label', variant.label + ' 스티커 ' + (index + 1));
-    const image = new Image();
-    image.src = variant.image;
-    image.alt = '';
-    image.draggable = false;
-    button.append(image);
+    button.append(artwork(point.kind));
     place(button, point);
     button.onclick = () => {
       if (!suppressClick) select(index);
@@ -54,7 +102,7 @@ function add(kind, point) {
 }
 
 function startDrag(event, handle, kind, index = null) {
-  if (drag || event.button !== 0 || sources[0].disabled) return;
+  if (drag || event.button !== 0 || picker.disabled) return;
   suppressClick = false;
   drag = { kind, index, id: event.pointerId, x: event.clientX, y: event.clientY };
   handle.setPointerCapture(event.pointerId);
@@ -68,7 +116,7 @@ function endDrag(event, commit) {
   ghost.remove();
   suppressClick = true;
   setTimeout(() => { suppressClick = false; }, 0);
-  if (!commit || sources[0].disabled) return;
+  if (!commit || picker.disabled) return;
   const rect = page.getBoundingClientRect();
   const x = (event.clientX - rect.left) / rect.width;
   const y = (event.clientY - rect.top) / rect.height;
@@ -87,30 +135,21 @@ function endDrag(event, commit) {
   }
 }
 
-for (const source of sources) {
-  const kind = source.dataset.sticker;
-  source.onpointerdown = event => startDrag(event, source, kind);
-  source.onclick = () => {
-    if (suppressClick) return;
-    const offset = stickers.length % 4;
-    add(kind, { x: 83 - offset * 11, y: 7 });
-  };
-}
+picker.onchange = renderPalette;
+renderPalette();
 remove.onclick = () => {
   if (selected === null) return;
   stickers.splice(selected, 1);
   selected = null;
   render();
-  sources[0].focus();
+  picker.focus();
 };
 document.addEventListener('pointermove', event => {
   if (drag?.id !== event.pointerId) return;
   if (!drag.ghost) {
     if (Math.hypot(event.clientX - drag.x, event.clientY - drag.y) < 5) return;
-    drag.ghost = new Image();
-    drag.ghost.src = variants.get(drag.kind).image;
-    drag.ghost.alt = '';
-    drag.ghost.className = 'sticker-drag-preview';
+    drag.ghost = artwork(drag.kind);
+    drag.ghost.classList.add('sticker-drag-preview');
     document.body.append(drag.ghost);
   }
   drag.ghost.style.left = event.clientX + 'px';

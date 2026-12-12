@@ -35,3 +35,35 @@
   pointer-events: none;
   filter: drop-shadow(0 4px 4px #44332255);
 }
+
+.sticker-tools label { margin: 0; }
+#sticker-character {
+  font: inherit;
+  color: inherit;
+  background: #fffcf6;
+  border: 1px solid #bfaf94;
+  border-radius: .45rem;
+  padding: .35rem .55rem;
+}
+#sticker-palette {
+  flex: 1 0 100%;
+  display: flex;
+  gap: .3rem;
+  flex-wrap: wrap;
+}
+#sticker-palette .sticker-source {
+  min-width: 2.85rem;
+  font-size: .75rem;
+  line-height: 1.3;
+}
+.sticker-art {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+.sticker-source .sticker-art { width: 2.9rem; }
+.sticker-art.sticker-drag-preview { width: 4rem; }

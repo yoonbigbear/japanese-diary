@@ -1,6 +1,6 @@
 import { supabaseUrl, supabasePublishableKey } from './config.js';
 
-import { stickerEditor } from './stickers.js?v=page-stickers';
+import { stickerEditor } from './stickers.js?v=sticker-moods';
 
 const get = id => document.getElementById(id);
 const editor = get('editor');
@@ -58,7 +58,7 @@ function render() {
 async function run(action, errorMessage) {
   if (busy) return;
   busy = true;
-  for (const element of document.querySelectorAll('button')) element.disabled = true;
+  for (const element of document.querySelectorAll('button, #sticker-character')) element.disabled = true;
   status.textContent = '';
   try {
     await action();
@@ -66,7 +66,7 @@ async function run(action, errorMessage) {
     status.textContent = errorMessage;
   } finally {
     busy = false;
-    for (const element of document.querySelectorAll('button')) element.disabled = false;
+    for (const element of document.querySelectorAll('button, #sticker-character')) element.disabled = false;
   }
 }
 
