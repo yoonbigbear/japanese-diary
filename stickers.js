@@ -76,6 +76,12 @@ function place(button, point) {
   button.style.top = point.y + '%';
 }
 
+function placedArtwork(kind) {
+  const art = artwork(kind);
+  art.dataset.motion = kind.split('-')[1] ?? 'happy';
+  return art;
+}
+
 function render() {
   page.replaceChildren(...stickers.map((point, index) => {
     const button = document.createElement('button');
@@ -83,10 +89,12 @@ function render() {
     button.className = 'placed-sticker';
     const variant = variants.get(point.kind);
     button.setAttribute('aria-label', variant.label + ' 스티커 ' + (index + 1));
-    button.append(artwork(point.kind));
+    button.append(placedArtwork(point.kind));
     place(button, point);
     button.onclick = () => {
-      if (!suppressClick) select(index);
+      if (suppressClick) return;
+      select(index);
+      button.replaceChildren(placedArtwork(point.kind));
     };
     button.onpointerdown = event => startDrag(event, button, point.kind, index);
     return button;

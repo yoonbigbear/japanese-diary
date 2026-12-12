@@ -1,6 +1,6 @@
 import { supabaseUrl, supabasePublishableKey } from './config.js';
 
-import { stickerEditor } from './stickers.js?v=sticker-moods';
+import { stickerEditor } from './stickers.js?v=sticker-motion';
 
 const get = id => document.getElementById(id);
 const editor = get('editor');

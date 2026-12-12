@@ -67,3 +67,43 @@
 }
 .sticker-source .sticker-art { width: 2.9rem; }
 .sticker-art.sticker-drag-preview { width: 4rem; }
+
+/* Play a short gesture on placement or when the sticker is selected. */
+@media (prefers-reduced-motion: no-preference) {
+  .placed-sticker .sticker-art {
+    transform-origin: center bottom;
+    animation-duration: 1.35s;
+    animation-timing-function: ease-in-out;
+  }
+  .placed-sticker [data-motion="happy"] { animation-name: sticker-bounce; }
+  .placed-sticker [data-motion="sad"] { animation-name: sticker-sob; }
+  .placed-sticker [data-motion="angry"] { animation-name: sticker-shake; }
+  .placed-sticker [data-motion="surprised"] { animation-name: sticker-startle; }
+  .placed-sticker [data-motion="sleepy"] { animation-name: sticker-nod; }
+
+  @keyframes sticker-bounce {
+    0%, 41%, 80%, 100% { transform: translateY(0); }
+    18%, 56% { transform: translateY(-11px) rotate(-7deg); }
+    32%, 70% { transform: scale(1.09, .91); }
+  }
+  @keyframes sticker-sob {
+    0%, 100% { transform: none; }
+    26%, 54%, 79% { transform: translateY(3px) rotate(-7deg) scaleY(.94); }
+    40%, 66% { transform: translateY(1px) rotate(4deg); }
+  }
+  @keyframes sticker-shake {
+    0%, 68%, 100% { transform: none; }
+    14%, 34%, 54% { transform: translateX(-4px) rotate(-9deg); }
+    24%, 44%, 63% { transform: translateX(4px) rotate(9deg); }
+  }
+  @keyframes sticker-startle {
+    0%, 58%, 100% { transform: none; }
+    15% { transform: translateY(-13px) rotate(9deg) scale(1.12); }
+    32% { transform: translateY(2px) rotate(-5deg) scale(1.06, .94); }
+    47% { transform: translateY(-4px) rotate(3deg); }
+  }
+  @keyframes sticker-nod {
+    0%, 100% { transform: none; }
+    44%, 67% { transform: translateY(3px) rotate(16deg) scaleY(.93); }
+  }
+}
