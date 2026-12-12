@@ -1,5 +1,7 @@
 import { supabaseUrl, supabasePublishableKey } from './config.js';
 
+import { stickerEditor } from './stickers.js';
+
 const get = id => document.getElementById(id);
 const editor = get('editor');
 const status = get('status');
@@ -7,6 +9,10 @@ const storageKey = 'watashi-no-nikki:entries:v1';
 const entryColumns = 'id,date,title,body,translation,created_at';
 const translationLanguages = { sourceLanguage: 'ko', targetLanguage: 'ja' };
 let cloud, user, entries = [], activeId = null, busy = false;
+
+function stickerKey(id) {
+  return `watashi-no-nikki:stickers:${user.id}:${id}`;
+}
 
 function today() {
   const now = new Date();
@@ -16,6 +22,8 @@ function today() {
 
 function setEditor(entry) {
   activeId = entry?.id ?? null;
+  const localStickers = cloud && entry ? localStorage.getItem(stickerKey(entry.id)) : null;
+  stickerEditor.load(localStickers ? JSON.parse(localStickers) : entry?.stickers);
   get('date').value = entry?.date ?? today();
   get('title').value = entry?.title ?? '';
   get('body').value = entry?.body ?? '';
@@ -121,6 +129,8 @@ editor.onsubmit = event => {
     const written = get('translation').value.trim();
     const translation = existing?.body !== body && written === (existing?.translation ?? '') ? '' : written;
     const fields = { date: get('date').value, title: get('title').value.trim(), body, translation };
+    const stickers = stickerEditor.read();
+    if (!cloud) fields.stickers = stickers;
     // Start language-pack setup during the save gesture so Chrome can authorize its download.
     const setup = !translation && globalThis.Translator
       ? Promise.resolve().then(() => Translator.create(translationLanguages)).catch(() => null)
@@ -131,6 +141,7 @@ editor.onsubmit = event => {
     try {
       const saved = await saveEntry(fields, existing, owner);
       if (!saved) return;
+      if (cloud) localStorage.setItem(stickerKey(saved.id), JSON.stringify(stickers));
       setEditor(saved);
       if (!setup) {
         status.textContent = translation ? '일기를 저장했어요.' : '일기를 저장했어요. 이 브라우저는 자동 번역을 지원하지 않아요.';
@@ -167,7 +178,8 @@ get('remove').onclick = () => {
     if (cloud) check(await cloud.from('diary_entries').delete().eq('id', id).eq('user_id', owner));
     if (owner !== user?.id) return;
     const updated = entries.filter(entry => entry.id !== id);
-    if (!cloud) localStorage.setItem(storageKey, JSON.stringify(updated));
+    if (cloud) localStorage.removeItem(stickerKey(id));
+    else localStorage.setItem(storageKey, JSON.stringify(updated));
     entries = updated;
     render();
     setEditor();

@@ -1,0 +1,38 @@
+.stickers { margin-block: .65rem; }
+.stickers h3 { margin: 0; font-size: 1rem; }
+.stickers p { margin: .3rem 0 .6rem; font-size: .84rem; color: #665846; }
+.sticker-tools { display: flex; align-items: center; gap: .6rem; margin-bottom: .5rem; }
+#sticker-source, .placed-sticker { touch-action: none; cursor: grab; }
+#sticker-source { display: grid; place-items: center; padding: .2rem; }
+#sticker-source img { width: 3rem; height: 3rem; object-fit: contain; }
+#sticker-page {
+  position: relative;
+  height: 10.5rem;
+  overflow: hidden;
+  border: 1px dashed #bfa98b;
+  border-radius: .55rem;
+  background: radial-gradient(#d7c9ae 1px, transparent 1px) 0 0 / .85rem .85rem, #fff9ec;
+}
+.placed-sticker, .placed-sticker:hover {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  width: clamp(2.8rem, 16%, 4.2rem);
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.placed-sticker[aria-pressed="true"] { outline: 2px dashed #527958; outline-offset: 2px; }
+.placed-sticker img { width: 100%; aspect-ratio: 1; object-fit: contain; pointer-events: none; }
+.sticker-drag-preview {
+  position: fixed;
+  z-index: 100;
+  width: 4rem;
+  height: 4rem;
+  object-fit: contain;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  filter: drop-shadow(0 4px 4px #44332255);
+}
+
