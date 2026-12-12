@@ -17,7 +17,7 @@ function setEditor(entry) {
   get('date').value = entry?.date ?? today();
   get('title').value = entry?.title ?? '';
   get('body').value = entry?.body ?? '';
-  get('editor-heading').textContent = entry ? '日記を編集' : '日記を書く';
+  get('editor-heading').textContent = entry ? '일기 수정' : '일기 쓰기';
   get('cancel').hidden = get('remove').hidden = !entry;
 }
 
@@ -32,7 +32,7 @@ function render() {
     button.className = 'entry';
     date.dateTime = entry.date;
     date.textContent = entry.date.replaceAll('-', '/');
-    button.append(date, entry.title || '無題');
+    button.append(date, entry.title || '제목 없음');
     button.onclick = () => {
       if (busy) return;
       setEditor(entry);
@@ -89,7 +89,7 @@ editor.onsubmit = event => {
   event.preventDefault();
   const body = get('body').value.trim();
   if (!body) {
-    status.textContent = '本文を書いてください。';
+    status.textContent = '일기 내용을 써 주세요.';
     get('body').focus();
     return;
   }
@@ -112,13 +112,13 @@ editor.onsubmit = event => {
     entries = updated;
     render();
     setEditor();
-    status.textContent = '日記を保存しました。';
-  }, '保存できませんでした。もう一度お試しください。');
+    status.textContent = '일기를 저장했어요.';
+  }, '저장하지 못했어요. 다시 시도해 주세요.');
 };
 
 get('cancel').onclick = () => setEditor();
 get('remove').onclick = () => {
-  if (!activeId || !confirm('この日記を削除しますか？')) return;
+  if (!activeId || !confirm('이 일기를 삭제할까요?')) return;
   void run(async () => {
     const id = activeId;
     const owner = user?.id;
@@ -129,8 +129,8 @@ get('remove').onclick = () => {
     entries = updated;
     render();
     setEditor();
-    status.textContent = '日記を削除しました。';
-  }, '削除できませんでした。もう一度お試しください。');
+    status.textContent = '일기를 삭제했어요.';
+  }, '삭제하지 못했어요. 다시 시도해 주세요.');
 };
 
 get('login').onsubmit = event => {
@@ -140,13 +140,13 @@ get('login').onsubmit = event => {
       email: get('email').value.trim(),
       options: { emailRedirectTo: new URL('./', location.href).href, shouldCreateUser: false }
     }));
-    status.textContent = 'メールに届いたリンクを開いてください。';
-  }, 'メールを送れませんでした。登録済みのメールアドレスを確認してください。');
+    status.textContent = '이메일로 받은 링크를 열어 주세요.';
+  }, '이메일을 보내지 못했어요. 등록한 이메일 주소를 확인해 주세요.');
 };
 
 get('logout').onclick = () => void run(async () => {
   check(await cloud.auth.signOut());
-}, 'ログアウトできませんでした。');
+}, '로그아웃하지 못했어요.');
 
 try {
   if (supabaseUrl && supabasePublishableKey) {
@@ -156,7 +156,7 @@ try {
       if (!['INITIAL_SESSION', 'SIGNED_IN', 'SIGNED_OUT'].includes(event)) return;
       if (event !== 'INITIAL_SESSION' && user?.id === session?.user?.id) return;
       setTimeout(() => showSession(session).catch(() => {
-        status.textContent = '日記を読み込めませんでした。ページを開き直してください。';
+        status.textContent = '일기를 불러오지 못했어요. 페이지를 다시 열어 주세요.';
       }), 0);
     });
   } else {
@@ -164,7 +164,7 @@ try {
     await showSession();
   }
 } catch {
-  status.textContent = '日記帳を開けませんでした。ページを開き直してください。';
+  status.textContent = '일기장을 열지 못했어요. 페이지를 다시 열어 주세요.';
 }
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('./sw.js').catch(() => {

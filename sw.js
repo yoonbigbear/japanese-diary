@@ -1,4 +1,4 @@
-const cacheName = 'watashi-no-nikki-v1';
+const cacheName = 'watashi-no-nikki-v2';
 const shell = ['./', './index.html', './style.css', './diary.js', './config.js', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', event => {

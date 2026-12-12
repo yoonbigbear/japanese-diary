@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#292851"><title>私の日記</title><link rel="stylesheet" href="./style.css"><script type="module" src="./diary.js"></script></head>
-<body><header><div class="top"><h1>私の日記</h1><button id="logout" hidden>ログアウト</button></div></header>
-<main><p id="mode" hidden>お試しモード · この端末のブラウザーに保存されます。</p>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#292851"><title>나의 일기</title><link rel="stylesheet" href="./style.css"><script type="module" src="./diary.js"></script></head>
+<body><header><div class="top"><h1>나의 일기</h1><button id="logout" hidden>로그아웃</button></div></header>
+<main><p id="mode" hidden>일기는 이 기기의 브라우저에 저장돼요.</p>
 <p id="status" role="status" aria-live="polite"></p>
-<section id="auth" class="paper" hidden><h2>ログイン</h2><form id="login"><label for="email">メールアドレス</label><input id="email" type="email" autocomplete="email" required><button class="primary">ログインリンクを送る</button></form></section>
+<section id="auth" class="paper" hidden><h2>로그인</h2><form id="login"><label for="email">이메일 주소</label><input id="email" type="email" autocomplete="email" required><button class="primary">로그인 링크 보내기</button></form></section>
 <div id="workspace" class="layout" hidden>
-<section class="paper"><h2 id="editor-heading">日記を書く</h2><form id="editor">
-<label for="date">日付</label><input id="date" type="date" required>
-<label for="title">タイトル</label><input id="title" maxlength="120" placeholder="今日の出来事">
-<label for="body">本文</label><textarea id="body" rows="8" required maxlength="20000" placeholder="今日は…"></textarea>
-<div class="actions"><button class="primary" type="submit">保存する</button><button type="button" id="cancel" hidden>編集をやめる</button><button type="button" id="remove" hidden>削除する</button></div>
+<section class="paper"><h2 id="editor-heading">일기 쓰기</h2><form id="editor">
+<label for="date">날짜</label><input id="date" type="date" required>
+<label for="title">제목</label><input id="title" maxlength="120" placeholder="오늘 있었던 일">
+<label for="body">내용</label><textarea id="body" rows="8" required maxlength="20000" placeholder="오늘은…"></textarea>
+<div class="actions"><button class="primary" type="submit">저장</button><button type="button" id="cancel" hidden>편집 취소</button><button type="button" id="remove" hidden>삭제</button></div>
 </form></section>
-<section class="paper"><h2>日記一覧</h2><p id="empty">まだ日記がありません。</p><ul id="entries"></ul></section>
+<section class="paper"><h2>일기 목록</h2><p id="empty">아직 쓴 일기가 없어요.</p><ul id="entries"></ul></section>
 </div></main></body></html>

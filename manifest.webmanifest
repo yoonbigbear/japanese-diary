@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "私の日記",
-  "short_name": "日記",
-  "lang": "ja",
+  "name": "나의 일기",
+  "short_name": "일기",
+  "lang": "ko",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
