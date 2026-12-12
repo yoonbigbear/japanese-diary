@@ -34,3 +34,70 @@ li+li{margin-top:.55rem}
 .entry{width:100%;text-align:left;overflow-wrap:anywhere}
 .entry time{display:block;font-size:.875rem;color:#545670}
 @media(max-width:44rem){.layout{grid-template-columns:1fr}}
+
+/* Open book cover, paper edges, and gutter. */
+:root { color: #32281f; background: #e8e1d4; }
+body { min-height: 100vh; background: radial-gradient(ellipse at 50% 10%, #fcf8ed, #e6dece 67%, #d7cab5); }
+header { background: #23392e; border-bottom: 3px solid #ad8950; }
+.top, main { width: min(100% - 3rem, 68rem); }
+.top { min-height: 4.5rem; }
+h1 { color: #fff3d8; }
+h2 { color: #314737; }
+main { padding-bottom: 4rem; }
+#mode, #empty, .entry time { color: #665846; }
+.layout {
+  gap: 0;
+  align-items: stretch;
+  perspective: 1500px;
+  isolation: isolate;
+  position: relative;
+  margin-top: 1.5rem;
+}
+.layout::before {
+  content: "";
+  position: absolute;
+  inset: 4px -10px -15px;
+  border: 1px solid #3a281e;
+  border-radius: 14px 14px 17px 17px;
+  background: linear-gradient(90deg, #563a2a, #805738 52%, #513525 59%, #765038);
+  box-shadow: 0 23px 33px -13px #4f352e8c;
+  z-index: -1;
+}
+.paper { border-color: #d7c8ad; background: #fffaf0; }
+.layout > .paper {
+  min-width: 0;
+  position: relative;
+  padding: clamp(1.2rem, 4vw, 2.8rem);
+  box-shadow: 0 3px #d9c9ad, 0 5px #f7edd8, 0 7px #c7b396, 0 9px #efe1c5;
+}
+.layout > .paper:first-child {
+  border-radius: 8px 2px 3px 9px;
+  background: linear-gradient(90deg, #fffaf0 84%, #f5e9d3 97%, #dbc9a9);
+  transform-origin: right center;
+  transform: rotateY(4deg);
+}
+.layout > .paper:last-child {
+  border-radius: 2px 8px 9px 3px;
+  background: linear-gradient(90deg, #d8c6a5, #f7ebd6 5%, #fffaf0 15%);
+  transform-origin: left center;
+  transform: rotateY(-4deg);
+}
+input, textarea, button { background: #fffcf6; border-color: #bfaf94; }
+#body {
+  line-height: 1.8rem;
+  background: repeating-linear-gradient(to bottom, #fffcf6 0 calc(1.8rem - 1px), #e8dcc8 calc(1.8rem - 1px) 1.8rem) 0 .5rem / 100% auto;
+}
+button:hover { background: #eee5d4; }
+.primary { background: #31513d; border-color: #31513d; }
+.primary:hover { background: #243c2e; }
+:focus-visible { outline-color: #527958; }
+@media (max-width: 44rem) {
+  .top, main { width: calc(100% - 2rem); }
+  .layout { gap: 1.5rem; }
+  .layout::before { content: none; }
+  .layout > .paper:first-child, .layout > .paper:last-child {
+    transform: none;
+    border-radius: .65rem;
+    box-shadow: 0 3px #dac9ad, 0 6px #f2e5ce, 0 9px #634531, 0 13px 20px #4f352e35;
+  }
+}
