@@ -166,3 +166,8 @@ try {
 } catch {
   status.textContent = '日記帳を開けませんでした。ページを開き直してください。';
 }
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js').catch(() => {
+    // The online diary remains available when offline installation is unavailable.
+  });
+}
