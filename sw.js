@@ -1,5 +1,5 @@
-const cacheName = 'watashi-no-nikki-v5';
-const shell = ['./', './index.html', './style.css', './diary.js', './stickers.js', './stickers.css', './chiikawa-sticker.png', './config.js', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
+const cacheName = 'watashi-no-nikki-v6';
+const shell = ['./', './index.html', './style.css', './diary.js?v=stickers', './stickers.js', './stickers.css', './chiikawa-sticker.png', './config.js', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(cacheName).then(cache => cache.addAll(shell)));
