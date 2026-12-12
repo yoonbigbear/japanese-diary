@@ -9,6 +9,8 @@ create table public.diary_entries (
 
 create index diary_entries_user_date_idx on public.diary_entries (user_id, date desc);
 
+alter table public.diary_entries add column if not exists translation text not null default '';
+
 alter table public.diary_entries enable row level security;
 revoke all on public.diary_entries from anon, authenticated;
 grant select, insert, update, delete on public.diary_entries to authenticated;

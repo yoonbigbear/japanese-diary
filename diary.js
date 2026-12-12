@@ -4,6 +4,8 @@ const get = id => document.getElementById(id);
 const editor = get('editor');
 const status = get('status');
 const storageKey = 'watashi-no-nikki:entries:v1';
+const entryColumns = 'id,date,title,body,translation,created_at';
+const translationLanguages = { sourceLanguage: 'ko', targetLanguage: 'ja' };
 let cloud, user, entries = [], activeId = null, busy = false;
 
 function today() {
@@ -17,6 +19,7 @@ function setEditor(entry) {
   get('date').value = entry?.date ?? today();
   get('title').value = entry?.title ?? '';
   get('body').value = entry?.body ?? '';
+  get('translation').value = entry?.translation ?? '';
   get('editor-heading').textContent = entry ? '일기 수정' : '일기 쓰기';
   get('cancel').hidden = get('remove').hidden = !entry;
 }
@@ -77,12 +80,31 @@ async function showSession(session) {
     return;
   }
   const loaded = cloud
-    ? check(await cloud.from('diary_entries').select('id,date,title,body,created_at').eq('user_id', owner))
+    ? check(await cloud.from('diary_entries').select(entryColumns).eq('user_id', owner))
     : JSON.parse(localStorage.getItem(storageKey) ?? '[]');
   if (owner !== user?.id) return;
   entries = loaded;
   render();
   get('workspace').hidden = false;
+}
+
+async function saveEntry(fields, existing, owner) {
+  let saved;
+  if (cloud) {
+    const query = existing
+      ? cloud.from('diary_entries').update(fields).eq('id', existing.id).eq('user_id', owner)
+      : cloud.from('diary_entries').insert({ ...fields, user_id: owner });
+    saved = check(await query.select(entryColumns).single());
+  } else {
+    saved = { id: crypto.randomUUID(), created_at: new Date().toISOString(), ...existing, ...fields };
+  }
+  if (owner !== user?.id) return;
+  const current = cloud ? entries : JSON.parse(localStorage.getItem(storageKey) ?? '[]');
+  const updated = [...current.filter(entry => entry.id !== saved.id), saved];
+  if (!cloud) localStorage.setItem(storageKey, JSON.stringify(updated));
+  entries = updated;
+  render();
+  return saved;
 }
 
 editor.onsubmit = event => {
@@ -94,25 +116,45 @@ editor.onsubmit = event => {
     return;
   }
   void run(async () => {
-    const fields = { date: get('date').value, title: get('title').value.trim(), body };
     const existing = entries.find(entry => entry.id === activeId);
     const owner = user?.id;
-    let saved;
-    if (cloud) {
-      const query = existing
-        ? cloud.from('diary_entries').update(fields).eq('id', existing.id).eq('user_id', owner)
-        : cloud.from('diary_entries').insert({ ...fields, user_id: owner });
-      saved = check(await query.select('id,date,title,body,created_at').single());
-    } else {
-      saved = { id: crypto.randomUUID(), created_at: new Date().toISOString(), ...existing, ...fields };
+    const written = get('translation').value.trim();
+    const translation = existing?.body !== body && written === (existing?.translation ?? '') ? '' : written;
+    const fields = { date: get('date').value, title: get('title').value.trim(), body, translation };
+    // Start language-pack setup during the save gesture so Chrome can authorize its download.
+    const setup = !translation && globalThis.Translator
+      ? Promise.resolve().then(() => Translator.create(translationLanguages)).catch(() => null)
+      : null;
+    const inputs = editor.querySelectorAll('input, textarea');
+    for (const input of inputs) input.readOnly = true;
+    let translator;
+    try {
+      const saved = await saveEntry(fields, existing, owner);
+      if (!saved) return;
+      setEditor(saved);
+      if (!setup) {
+        status.textContent = translation ? '일기를 저장했어요.' : '일기를 저장했어요. 이 브라우저는 자동 번역을 지원하지 않아요.';
+        return;
+      }
+      status.textContent = '일기를 저장했어요. 일본어로 번역하는 중이에요.';
+      try {
+        translator = await setup;
+        if (!translator) throw new Error('Translator unavailable');
+        const translated = (await translator.translate(body)).trim();
+        if (!translated || owner !== user?.id) return;
+        const withTranslation = await saveEntry({ translation: translated }, saved, owner);
+        if (withTranslation) {
+          setEditor(withTranslation);
+          status.textContent = '일기와 일본어 번역을 저장했어요.';
+        }
+      } catch {
+        status.textContent = '일기는 저장했어요. 자동 번역을 완료하지 못했어요.';
+      }
+    } finally {
+      for (const input of inputs) input.readOnly = false;
+      if (translator) translator.destroy();
+      else if (setup) void setup.then(unused => unused?.destroy());
     }
-    if (owner !== user?.id) return;
-    const updated = [...entries.filter(entry => entry.id !== saved.id), saved];
-    if (!cloud) localStorage.setItem(storageKey, JSON.stringify(updated));
-    entries = updated;
-    render();
-    setEditor();
-    status.textContent = '일기를 저장했어요.';
   }, '저장하지 못했어요. 다시 시도해 주세요.');
 };
 

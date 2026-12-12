@@ -9,6 +9,8 @@
 <label for="date">날짜</label><input id="date" type="date" required>
 <label for="title">제목</label><input id="title" maxlength="120" placeholder="오늘 있었던 일">
 <label for="body">내용</label><textarea id="body" rows="8" required maxlength="20000" placeholder="오늘은…"></textarea>
+<label for="translation">일본어 번역</label><textarea id="translation" lang="ja" rows="4" aria-describedby="translation-help"></textarea>
+<small id="translation-help">지원되는 Chrome에서는 저장할 때 자동으로 번역돼요. 번역문은 직접 고칠 수 있어요.</small>
 <div class="actions"><button class="primary" type="submit">저장</button><button type="button" id="cancel" hidden>편집 취소</button><button type="button" id="remove" hidden>삭제</button></div>
 </form></section>
 <section class="paper"><h2>일기 목록</h2><p id="empty">아직 쓴 일기가 없어요.</p><ul id="entries"></ul></section>
