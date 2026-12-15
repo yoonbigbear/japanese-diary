@@ -10,7 +10,9 @@ h1{font-size:1.65rem;letter-spacing:.12em}
 h2{font-size:1.45rem;margin-bottom:1.25rem}
 main{padding:1rem 0 3rem}
 #mode{font-size:.9rem;color:#49486c}
-#status:empty{display:none}
+#status:empty,.save-status:empty{display:none}
+#status,.save-status{margin:.35rem 0 0;font-size:.9rem;font-weight:600;color:#31513d}
+#status.is-error,.save-status.is-error{color:#a12f48}
 .layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:1.25rem;align-items:start}
 .paper{background:#fff;border:1px solid #d8dcf0;border-radius:1rem;padding:clamp(1rem,4vw,2rem);box-shadow:0 10px 36px #2423420b}
 #auth{max-width:30rem;margin-inline:auto}
@@ -70,13 +72,13 @@ main { padding-bottom: 4rem; }
   padding: clamp(1.2rem, 4vw, 2.8rem);
   box-shadow: 0 3px #d9c9ad, 0 5px #f7edd8, 0 7px #c7b396, 0 9px #efe1c5;
 }
-.layout > .paper:first-child {
+.layout > .paper:first-of-type {
   border-radius: 8px 2px 3px 9px;
   background: linear-gradient(90deg, #fffaf0 84%, #f5e9d3 97%, #dbc9a9);
   transform-origin: right center;
   transform: rotateY(4deg);
 }
-.layout > .paper:last-child {
+.layout > .paper:last-of-type {
   border-radius: 2px 8px 9px 3px;
   background: linear-gradient(90deg, #d8c6a5, #f7ebd6 5%, #fffaf0 15%);
   transform-origin: left center;
@@ -95,7 +97,7 @@ button:hover { background: #eee5d4; }
   .top, main { width: calc(100% - 2rem); }
   .layout { gap: 1.5rem; }
   .layout::before { content: none; }
-  .layout > .paper:first-child, .layout > .paper:last-child {
+  .layout > .paper:first-of-type, .layout > .paper:last-of-type {
     transform: none;
     border-radius: .65rem;
     box-shadow: 0 3px #dac9ad, 0 6px #f2e5ce, 0 9px #634531, 0 13px 20px #4f352e35;

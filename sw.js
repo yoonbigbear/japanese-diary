@@ -1,8 +1,8 @@
-const cacheName = 'watashi-no-nikki-v9';
-const shell = ['./', './index.html', './style.css', './diary.js?v=sticker-motion', './stickers.js?v=sticker-motion', './stickers.css?v=sticker-motion', './chiikawa-sticker.png', './hachiware-sticker.png', './usagi-sticker.png', './chiikawa-moods.png', './hachiware-moods.png', './usagi-moods.png', './momonga-moods.png', './kurimanju-moods.png', './config.js', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
+const cacheName = 'watashi-no-nikki-v10';
+const shell = ['./', './index.html', './style.css?v=save-fix', './diary.js?v=save-fix', './stickers.js?v=save-fix', './stickers.css?v=save-fix', './chiikawa-sticker.png', './hachiware-sticker.png', './usagi-sticker.png', './chiikawa-moods.png', './hachiware-moods.png', './usagi-moods.png', './momonga-moods.png', './kurimanju-moods.png', './config.js', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(cacheName).then(cache => cache.addAll(shell)));
+  event.waitUntil(caches.open(cacheName).then(cache => cache.addAll(shell)).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', event => {
