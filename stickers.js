@@ -8,24 +8,24 @@ const characters = [
   ['usagi', '우사기', './usagi-moods.png'],
   ['momonga', '모몽가', './momonga-moods.png'],
   ['kurimanju', '쿠리만쥬', './kurimanju-moods.png'],
-  ['shisa', '시사', './shisa-moods.svg'],
-  ['rakko', '랏코', './rakko-moods.svg'],
-  ['kani', '카니', './kani-moods.svg']
+  ['shisa', '시사', './shisa-moods.png'],
+  ['rakko', '랏코', './rakko-moods.png'],
+  ['kani', '카니', './kani-moods.png']
 ];
 const moods = [
   ['happy', '기쁨'], ['sad', '슬픔'], ['angry', '화남'],
   ['surprised', '놀람'], ['sleepy', '졸림']
 ];
 const decoPacks = [
-  ['deco-daily', '일상 · 음식', './deco-daily.svg', [
+  ['deco-daily', '일상 · 음식', './deco-daily.png', [
     ['coffee', '커피', 'float'], ['ramen', '라멘', 'float'], ['cake', '케이크', 'pop'],
     ['onigiri', '주먹밥', 'pop'], ['beer', '맥주', 'sway'], ['dango', '당고', 'sway']
   ]],
-  ['deco-weather', '날씨 · 계절', './deco-weather.svg', [
+  ['deco-weather', '날씨 · 계절', './deco-weather.png', [
     ['sun', '맑음', 'twinkle'], ['cloud', '흐림', 'float'], ['rain', '비', 'sway'],
     ['moon', '밤', 'twinkle'], ['sakura', '벚꽃', 'sway'], ['snow', '눈', 'float']
   ]],
-  ['deco-vibe', '감성 · 포인트', './deco-vibe.svg', [
+  ['deco-vibe', '감성 · 포인트', './deco-vibe.png', [
     ['heart', '하트', 'pulse'], ['star', '별', 'twinkle'], ['sparkle', '반짝', 'twinkle'],
     ['ribbon', '리본', 'sway'], ['music', '음표', 'pop'], ['clover', '클로버', 'sway']
   ]]
