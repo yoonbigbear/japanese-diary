@@ -2,7 +2,18 @@
 .stickers h3 { margin: 0; font-size: 1rem; }
 .stickers p { margin: .3rem 0 .6rem; font-size: .84rem; color: #665846; }
 .sticker-tools { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; margin-bottom: .5rem; }
-.sticker-source, .placed-sticker { touch-action: none; cursor: grab; }
+.sticker-source, .placed-sticker {
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+body.sticker-dragging {
+  user-select: none;
+  -webkit-user-select: none;
+}
+body.sticker-dragging, body.sticker-dragging * { cursor: grabbing !important; }
 .sticker-source { display: grid; place-items: center; padding: .2rem; }
 .sticker-source img { width: 3rem; height: 3rem; object-fit: contain; }
 #sticker-page {
@@ -10,6 +21,11 @@
   inset: 0;
   z-index: 2;
   pointer-events: none;
+}
+#sticker-page.is-drop-active {
+  outline: 2px dashed #52795866;
+  outline-offset: -4px;
+  border-radius: 10px;
 }
 #workspace { position: relative; }
 .placed-sticker, .placed-sticker:hover {
@@ -22,19 +38,28 @@
   padding: 0;
   border: 0;
   background: transparent;
+  transition: transform .16s ease, filter .16s ease;
+}
+.placed-sticker.is-dragging, .placed-sticker.is-dragging:hover {
+  transition: none;
+  z-index: 20;
+  cursor: grabbing;
+  transform: translate(-50%, -50%) scale(1.12);
+  filter: drop-shadow(0 8px 12px #44332244);
 }
 .placed-sticker[aria-pressed="true"] { outline: 2px dashed #527958; outline-offset: 2px; }
 .placed-sticker img { width: 100%; aspect-ratio: 1; object-fit: contain; pointer-events: none; }
 .sticker-drag-preview {
   position: fixed;
   z-index: 100;
-  width: 4rem;
-  height: 4rem;
+  width: 3.5rem;
   object-fit: contain;
-  transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%) scale(1.12);
   pointer-events: none;
-  filter: drop-shadow(0 4px 4px #44332255);
+  filter: drop-shadow(0 8px 12px #44332244);
+  transition: opacity .12s ease;
 }
+.sticker-drag-preview.is-outside { opacity: .42; }
 
 .sticker-tools label { margin: 0; }
 #sticker-character {
@@ -66,7 +91,7 @@
   pointer-events: none;
 }
 .sticker-source .sticker-art { width: 2.9rem; }
-.sticker-art.sticker-drag-preview { width: 4rem; }
+.sticker-art.sticker-drag-preview { width: 3.5rem; }
 
 /* Play a short gesture on placement or when the sticker is selected. */
 @media (prefers-reduced-motion: no-preference) {
@@ -80,6 +105,11 @@
   .placed-sticker [data-motion="angry"] { animation-name: sticker-shake; }
   .placed-sticker [data-motion="surprised"] { animation-name: sticker-startle; }
   .placed-sticker [data-motion="sleepy"] { animation-name: sticker-nod; }
+  .placed-sticker [data-motion="float"] { animation-name: sticker-float; }
+  .placed-sticker [data-motion="twinkle"] { animation-name: sticker-twinkle; }
+  .placed-sticker [data-motion="sway"] { animation-name: sticker-sway; }
+  .placed-sticker [data-motion="pulse"] { animation-name: sticker-pulse; }
+  .placed-sticker [data-motion="pop"] { animation-name: sticker-pop; }
 
   @keyframes sticker-bounce {
     0%, 41%, 80%, 100% { transform: translateY(0); }
@@ -105,5 +135,32 @@
   @keyframes sticker-nod {
     0%, 100% { transform: none; }
     44%, 67% { transform: translateY(3px) rotate(16deg) scaleY(.93); }
+  }
+  @keyframes sticker-float {
+    0%, 100% { transform: none; }
+    35% { transform: translateY(-7px) rotate(-3deg); }
+    70% { transform: translateY(2px) rotate(2deg); }
+  }
+  @keyframes sticker-twinkle {
+    0%, 100% { transform: none; }
+    30% { transform: scale(1.14) rotate(8deg); }
+    65% { transform: scale(.96) rotate(-5deg); }
+  }
+  @keyframes sticker-sway {
+    0%, 100% { transform: none; }
+    28% { transform: rotate(-9deg); }
+    64% { transform: rotate(8deg); }
+  }
+  @keyframes sticker-pulse {
+    0%, 100% { transform: none; }
+    24% { transform: scale(1.18); }
+    45% { transform: scale(.95); }
+    66% { transform: scale(1.1); }
+  }
+  @keyframes sticker-pop {
+    0%, 100% { transform: none; }
+    25% { transform: translateY(-8px) scale(1.1, .94); }
+    52% { transform: scale(.94, 1.08); }
+    76% { transform: translateY(-3px); }
   }
 }

@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="1024" viewBox="0 0 1536 1024">
+  <defs>
+    <filter id="diecut" x="-18%" y="-18%" width="136%" height="136%" color-interpolation-filters="sRGB">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="14" result="d1"/>
+      <feGaussianBlur in="d1" stdDeviation="2.5" result="b1"/>
+      <feComponentTransfer in="b1" result="whiteMask">
+        <feFuncA type="linear" slope="10" intercept="-4.2"/>
+      </feComponentTransfer>
+      <feFlood flood-color="#FFFFFF" result="white"/>
+      <feComposite in="white" in2="whiteMask" operator="in" result="whiteBorder"/>
+      <feMorphology in="whiteMask" operator="dilate" radius="2" result="rimMask"/>
+      <feFlood flood-color="#E4DAC8" result="rimColor"/>
+      <feComposite in="rimColor" in2="rimMask" operator="in" result="rimBorder"/>
+      <feMerge>
+        <feMergeNode in="rimBorder"/>
+        <feMergeNode in="whiteBorder"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- 0: Heart -->
+  <g transform="translate(0,0)" filter="url(#diecut)" stroke="#4E3524" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M256 368 C256 368 128 292 128 202 C128 146 174 126 212 138 C236 146 250 164 256 178 C262 164 276 146 300 138 C338 126 384 146 384 202 C384 292 256 368 256 368 Z" fill="#F79EB2"/>
+    <path d="M164 188 C166 164 184 154 202 158" fill="none" stroke="#FFFFFF" stroke-width="10"/>
+    <circle cx="164" cy="214" r="6" fill="#FFFFFF" stroke="none"/>
+  </g>
+
+  <!-- 1: Star -->
+  <g transform="translate(512,0)" filter="url(#diecut)" stroke="#4E3524" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M256 122 L292 198 L376 208 L314 266 L330 350 L256 310 L182 350 L198 266 L136 208 L220 198 Z" fill="#FDD869"/>
+    <circle cx="228" cy="248" r="8" fill="#4E3524" stroke="none"/>
+    <circle cx="284" cy="248" r="8" fill="#4E3524" stroke="none"/>
+    <ellipse cx="212" cy="264" rx="12" ry="7" fill="#F69F95" stroke="none"/>
+    <ellipse cx="300" cy="264" rx="12" ry="7" fill="#F69F95" stroke="none"/>
+    <path d="M244 264 Q256 276 268 264" fill="none" stroke-width="7"/>
+    <path d="M366 126 L374 146 L396 148 L378 162 L384 184 L366 172 L348 184 L354 162 L336 148 L358 146 Z" fill="#FBE38C" stroke-width="8"/>
+  </g>
+
+  <!-- 2: Sparkle -->
+  <g transform="translate(1024,0)" filter="url(#diecut)" stroke="#4E3524" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M238 124 Q246 218 338 228 Q246 238 238 332 Q230 238 138 228 Q230 218 238 124 Z" fill="#FDE078"/>
+    <path d="M342 268 Q348 318 394 324 Q348 330 342 380 Q336 330 290 324 Q336 318 342 268 Z" fill="#F9B4C6" stroke-width="9"/>
+    <path d="M158 294 Q162 326 192 330 Q162 334 158 366 Q154 334 124 330 Q154 326 158 294 Z" fill="#A6D9F5" stroke-width="8"/>
+  </g>
+
+  <!-- 3: Ribbon -->
+  <g transform="translate(0,512)" filter="url(#diecut)" stroke="#4E3524" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M226 262 L156 368 L202 356 L224 388 L252 276 Z" fill="#F08FA8"/>
+    <path d="M286 262 L356 368 L310 356 L288 388 L260 276 Z" fill="#F08FA8"/>
+    <path d="M236 228 C166 144 102 186 126 254 C144 302 214 274 236 248 Z" fill="#F8B4C6"/>
+    <path d="M276 228 C346 144 410 186 386 254 C368 302 298 274 276 248 Z" fill="#F8B4C6"/>
+    <rect x="226" y="212" width="60" height="58" rx="22" fill="#F49CB3"/>
+  </g>
+
+  <!-- 4: Music -->
+  <g transform="translate(512,512)" filter="url(#diecut)" stroke="#4E3524" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M188 326 V164 L322 140 V298" fill="none" stroke-width="13"/>
+    <path d="M188 164 L322 140 L322 178 L188 202 Z" fill="#F6A2B8"/>
+    <ellipse cx="164" cy="332" rx="34" ry="24" transform="rotate(-18 164 332)" fill="#F6A2B8"/>
+    <ellipse cx="298" cy="304" rx="34" ry="24" transform="rotate(-18 298 304)" fill="#F6A2B8"/>
+    <path d="M366 260 V168 C392 178 402 198 386 218" fill="none" stroke-width="11"/>
+    <ellipse cx="348" cy="264" rx="26" ry="18" transform="rotate(-18 348 264)" fill="#FDD869"/>
+  </g>
+
+  <!-- 5: Clover -->
+  <g transform="translate(1024,512)" filter="url(#diecut)" stroke="#4E3524" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M256 260 Q262 344 294 394" fill="none" stroke="#6FA65D" stroke-width="14"/>
+    <g transform="translate(256,250)">
+      <path d="M0 0 C-44 -40 -70 -92 -34 -112 C-12 -124 0 -92 0 -78 C0 -92 12 -124 34 -112 C70 -92 44 -40 0 0 Z" fill="#9ED38C"/>
+      <g transform="rotate(90)"><path d="M0 0 C-44 -40 -70 -92 -34 -112 C-12 -124 0 -92 0 -78 C0 -92 12 -124 34 -112 C70 -92 44 -40 0 0 Z" fill="#9ED38C"/></g>
+      <g transform="rotate(180)"><path d="M0 0 C-44 -40 -70 -92 -34 -112 C-12 -124 0 -92 0 -78 C0 -92 12 -124 34 -112 C70 -92 44 -40 0 0 Z" fill="#9ED38C"/></g>
+      <g transform="rotate(270)"><path d="M0 0 C-44 -40 -70 -92 -34 -112 C-12 -124 0 -92 0 -78 C0 -92 12 -124 34 -112 C70 -92 44 -40 0 0 Z" fill="#9ED38C"/></g>
+      <circle cx="0" cy="0" r="14" fill="#CBE8BE" stroke-width="7"/>
+    </g>
+  </g>
+</svg>

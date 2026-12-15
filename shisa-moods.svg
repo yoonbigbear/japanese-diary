@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="1024" viewBox="0 0 1536 1024">
+  <defs>
+    <filter id="diecut" x="-18%" y="-18%" width="136%" height="136%" color-interpolation-filters="sRGB">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="14" result="d1"/>
+      <feGaussianBlur in="d1" stdDeviation="2.5" result="b1"/>
+      <feComponentTransfer in="b1" result="whiteMask">
+        <feFuncA type="linear" slope="10" intercept="-4.2"/>
+      </feComponentTransfer>
+      <feFlood flood-color="#FFFFFF" result="white"/>
+      <feComposite in="white" in2="whiteMask" operator="in" result="whiteBorder"/>
+      <feMorphology in="whiteMask" operator="dilate" radius="2" result="rimMask"/>
+      <feFlood flood-color="#E4DAC8" result="rimColor"/>
+      <feComposite in="rimColor" in2="rimMask" operator="in" result="rimBorder"/>
+      <feMerge>
+        <feMergeNode in="rimBorder"/>
+        <feMergeNode in="whiteBorder"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <g id="shisa-base" stroke="#4E3524" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Fluffy tan lion-dog ear tufts -->
+      <path d="M142 204 C108 184 106 138 140 132 C152 114 186 120 194 146 Z" fill="#DBA86B"/>
+      <path d="M370 204 C404 184 406 138 372 132 C360 114 326 120 318 146 Z" fill="#DBA86B"/>
+      <!-- Plump cream mochi body & head -->
+      <path d="M168 176 C168 124 344 124 344 176 C378 206 382 292 344 334 C334 346 330 374 330 388 C330 404 302 406 296 388 C294 380 288 376 256 376 C224 376 218 380 216 388 C210 406 182 404 182 388 C182 374 178 346 168 334 C130 292 134 206 168 176 Z" fill="#F9EBD0"/>
+      <!-- Curly forehead tuft -->
+      <path d="M222 142 C222 114 252 110 258 130 C272 112 298 124 288 146 C272 156 238 156 222 142 Z" fill="#DBA86B"/>
+      <!-- Blush cheeks -->
+      <ellipse cx="182" cy="252" rx="22" ry="13" fill="#F6B0AE" stroke="none"/>
+      <ellipse cx="330" cy="252" rx="22" ry="13" fill="#F6B0AE" stroke="none"/>
+      <path d="M172 257 L177 247 M182 257 L187 247 M192 257 L197 247" stroke="#E07D7B" stroke-width="4.5"/>
+      <path d="M318 257 L323 247 M328 257 L333 247 M338 257 L343 247" stroke="#E07D7B" stroke-width="4.5"/>
+    </g>
+  </defs>
+
+  <!-- 0: Happy -->
+  <g transform="translate(0,0)" filter="url(#diecut)">
+    <use href="#shisa-base"/>
+    <path d="M148 292 C118 274 114 244 134 236 C148 232 162 246 166 266" fill="#F9EBD0" stroke="#4E3524" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M364 292 C394 274 398 244 378 236 C364 232 350 246 346 266" fill="#F9EBD0" stroke="#4E3524" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M196 196 Q212 186 226 194 M286 194 Q300 186 316 196" fill="none" stroke="#4E3524" stroke-width="7" stroke-linecap="round"/>
+    <path d="M196 224 Q212 204 228 224 M284 224 Q300 204 316 224" fill="none" stroke="#4E3524" stroke-width="9" stroke-linecap="round"/>
+    <path d="M238 224 Q247 234 256 222 Q265 234 274 224" fill="none" stroke="#4E3524" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M242 232 C242 264 270 264 270 232 Z" fill="#EF8D8E" stroke="#4E3524" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M98 118 L122 138 M84 152 L114 158 M414 118 L390 138 M428 152 L398 158" stroke="#EAB649" stroke-width="10" stroke-linecap="round"/>
+  </g>
+
+  <!-- 1: Sad -->
+  <g transform="translate(512,0)" filter="url(#diecut)">
+    <use href="#shisa-base"/>
+    <path d="M214 318 C214 290 238 286 244 306 M298 318 C298 290 274 286 268 306" fill="none" stroke="#4E3524" stroke-width="9" stroke-linecap="round"/>
+    <path d="M196 198 Q214 196 228 184 M316 198 Q298 196 284 184" fill="none" stroke="#4E3524" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="212" cy="224" r="18" fill="#4E3524"/>
+    <circle cx="300" cy="224" r="18" fill="#4E3524"/>
+    <circle cx="206" cy="217" r="6" fill="#FFFFFF"/>
+    <circle cx="217" cy="229" r="3.5" fill="#FFFFFF"/>
+    <circle cx="294" cy="217" r="6" fill="#FFFFFF"/>
+    <circle cx="305" cy="229" r="3.5" fill="#FFFFFF"/>
+    <path d="M238 242 Q256 230 274 242 Q256 254 238 242 Z" fill="#F29E9D" stroke="#4E3524" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M198 238 C184 260 198 278 188 302 C202 296 212 276 212 246 Z" fill="#9BD7F0" stroke="#62A7C9" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M314 238 C328 260 314 278 324 302 C310 296 300 276 300 246 Z" fill="#9BD7F0" stroke="#62A7C9" stroke-width="6" stroke-linejoin="round"/>
+    <circle cx="182" cy="322" r="8" fill="#9BD7F0" stroke="#62A7C9" stroke-width="5"/>
+    <circle cx="330" cy="322" r="8" fill="#9BD7F0" stroke="#62A7C9" stroke-width="5"/>
+  </g>
+
+  <!-- 2: Angry -->
+  <g transform="translate(1024,0)" filter="url(#diecut)">
+    <use href="#shisa-base"/>
+    <path d="M156 292 C142 308 156 322 172 314 M356 292 C370 308 356 322 340 314" fill="#F9EBD0" stroke="#4E3524" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="214" cy="226" r="17" fill="#4E3524"/>
+    <circle cx="298" cy="226" r="17" fill="#4E3524"/>
+    <circle cx="209" cy="219" r="5.5" fill="#FFFFFF"/>
+    <circle cx="293" cy="219" r="5.5" fill="#FFFFFF"/>
+    <path d="M190 198 L234 214 M322 198 L278 214" stroke="#4E3524" stroke-width="9" stroke-linecap="round"/>
+    <path d="M242 252 Q256 236 270 252" fill="none" stroke="#4E3524" stroke-width="8" stroke-linecap="round"/>
+    <path d="M328 164 Q338 176 328 186 M354 164 Q344 176 354 186 M322 194 Q334 184 322 174 M360 194 Q348 184 360 174" fill="none" stroke="#DA4E45" stroke-width="7" stroke-linecap="round"/>
+  </g>
+
+  <!-- 3: Surprised -->
+  <g transform="translate(0,512)" filter="url(#diecut)">
+    <use href="#shisa-base"/>
+    <path d="M202 298 C202 276 226 276 226 296 M310 298 C310 276 286 276 286 296" fill="none" stroke="#4E3524" stroke-width="9" stroke-linecap="round"/>
+    <path d="M198 188 Q212 180 226 188 M286 188 Q300 180 314 188" fill="none" stroke="#4E3524" stroke-width="6.5" stroke-linecap="round"/>
+    <circle cx="214" cy="218" r="19" fill="#4E3524"/>
+    <circle cx="298" cy="218" r="19" fill="#4E3524"/>
+    <circle cx="208" cy="210" r="6" fill="#FFFFFF"/>
+    <circle cx="292" cy="210" r="6" fill="#FFFFFF"/>
+    <ellipse cx="256" cy="250" rx="13" ry="17" fill="#F29E9D" stroke="#4E3524" stroke-width="8"/>
+    <path d="M84 148 L112 128 L108 158 L138 144 L126 176" fill="none" stroke="#EAB649" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- 4: Sleepy -->
+  <g transform="translate(512,512)" filter="url(#diecut)">
+    <g transform="rotate(-10 256 268)">
+      <use href="#shisa-base"/>
+      <path d="M200 232 Q216 240 232 232 M280 232 Q296 240 312 232" fill="none" stroke="#4E3524" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="256" cy="256" r="6" fill="#F29E9D" stroke="#4E3524" stroke-width="6"/>
+    </g>
+    <path d="M114 326 Q104 342 114 356 M132 332 Q124 344 132 356" fill="none" stroke="#4E3524" stroke-width="7" stroke-linecap="round"/>
+    <path d="M352 178 H374 L352 200 H374" fill="none" stroke="#4E3524" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M372 138 H398 L372 164 H398" fill="none" stroke="#4E3524" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M396 94 H428 L396 126 H428" fill="none" stroke="#4E3524" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
