@@ -1,5 +1,5 @@
-const cacheName = 'watashi-no-nikki-v12';
-const shell = ['./', './index.html', './style.css?v=stickers-v3', './diary.js?v=stickers-v3', './stickers.js?v=stickers-v3', './stickers.css?v=stickers-v3', './chiikawa-sticker.png', './hachiware-sticker.png', './usagi-sticker.png', './chiikawa-moods.png', './hachiware-moods.png', './usagi-moods.png', './momonga-moods.png', './kurimanju-moods.png', './shisa-moods.png', './rakko-moods.png', './kani-moods.png', './deco-daily.png', './deco-weather.png', './deco-vibe.png', './config.js', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
+const cacheName = 'watashi-no-nikki-v13';
+const shell = ['./', './index.html', './style.css?v=stickers-v4', './diary.js?v=stickers-v4', './stickers.js?v=stickers-v4', './stickers.css?v=stickers-v4', './chiikawa-sticker.png', './hachiware-sticker.png', './usagi-sticker.png', './chiikawa-moods.png', './hachiware-moods.png', './usagi-moods.png', './momonga-moods.png', './kurimanju-moods.png', './shisa-moods.png', './rakko-moods.png?v=stickers-v4', './kani-moods.png', './deco-daily.png', './deco-weather.png', './deco-vibe.png', './config.js', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(cacheName).then(cache => cache.addAll(shell)).then(() => self.skipWaiting()));

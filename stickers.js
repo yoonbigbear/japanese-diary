@@ -9,7 +9,7 @@ const characters = [
   ['momonga', '모몽가', './momonga-moods.png'],
   ['kurimanju', '쿠리만쥬', './kurimanju-moods.png'],
   ['shisa', '시사', './shisa-moods.png'],
-  ['rakko', '랏코', './rakko-moods.png'],
+  ['rakko', '랏코', './rakko-moods.png?v=stickers-v4'],
   ['kani', '카니', './kani-moods.png']
 ];
 const moods = [
